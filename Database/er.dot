@@ -1,0 +1,50 @@
+digraph ER {
+  graph [rankdir=LR, splines=true, nodesep=0.6, ranksep=1.1, fontname="DejaVu Sans", label="ER-диаграмма базы данных «Комфорт» (подсистема «Продукция»)", labelloc=t, fontsize=18];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10, arrowhead=crow, arrowtail=tee, dir=both, color="#355CBD"];
+
+  product_type [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+    <TR><TD BGCOLOR="#355CBD" COLSPAN="2"><FONT COLOR="white"><B>product_type</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT" PORT="id">product_type_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">product_type_name</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">product_type_coefficient</TD></TR></TABLE>>];
+
+  material_type [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+    <TR><TD BGCOLOR="#355CBD" COLSPAN="2"><FONT COLOR="white"><B>material_type</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT" PORT="id">material_type_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">material_type_name</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">material_type_loss_percent</TD></TR></TABLE>>];
+
+  product [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+    <TR><TD BGCOLOR="#355CBD" COLSPAN="2"><FONT COLOR="white"><B>product</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT" PORT="id">product_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">product_article</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT" PORT="type">product_type_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">product_name</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">product_min_partner_price</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT" PORT="mat">material_type_id</TD></TR></TABLE>>];
+
+  product_workshop [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+    <TR><TD BGCOLOR="#355CBD" COLSPAN="2"><FONT COLOR="white"><B>product_workshop</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B></TD><TD ALIGN="LEFT" PORT="prod">product_id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B></TD><TD ALIGN="LEFT" PORT="ws">workshop_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">manufacturing_time_hours</TD></TR></TABLE>>];
+
+  workshop [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+    <TR><TD BGCOLOR="#355CBD" COLSPAN="2"><FONT COLOR="white"><B>workshop</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT" PORT="id">workshop_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">workshop_name</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT" PORT="type">workshop_type_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">workshop_staff_count</TD></TR></TABLE>>];
+
+  workshop_type [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+    <TR><TD BGCOLOR="#355CBD" COLSPAN="2"><FONT COLOR="white"><B>workshop_type</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT" PORT="id">workshop_type_id</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">workshop_type_name</TD></TR></TABLE>>];
+
+  product_type  -> product [label="  product_type_id  "];
+  material_type -> product [label="  material_type_id  "];
+  product  -> product_workshop [label="  product_id  "];
+  workshop -> product_workshop [label="  workshop_id  "];
+  workshop_type -> workshop [label="  workshop_type_id  "];
+}
